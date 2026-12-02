@@ -376,9 +376,10 @@ items:
     location: google
     startDate: '2024-11-01'
     description: >
-      Security architecture, reference implementations and partner
-      integrations for an unannounced Google Cloud AI product area. The work is
-      not public, so only the transferable engineering is described.
+      Security architecture, generative AI pipelines, reference implementations
+      and partner integrations for an unannounced Google Cloud AI product area.
+      The work is not public, so only the transferable engineering is
+      described.
     achievements:
       - >-
         Owned the #{security architecture} of a reference integration: built
@@ -386,6 +387,9 @@ items:
         data-exposure risks in the prevailing design, which persuaded
         stakeholders to adopt the architecture I proposed. It then cleared
         formal security review on the first pass.
+      - >-
+        Crafted a #{generative AI} pipeline, with an #{LLM} as a judge, that
+        synthesizes animated 3D assets using #Blender scripts.
       - >-
         Authored the reference proxy server implementation and the developer-facing
         walkthrough that external integrators used to stand it up locally.
