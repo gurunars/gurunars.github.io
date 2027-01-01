@@ -33,19 +33,7 @@ jobs:
       - name: Build
         run: yarn build
 
-      - name: Configure GIT
-        run: |
-          git config --global user.email "gurunars@gmail.com"
-          git config --global user.name "Anton Berezin"
-
       - name: Deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          mv ./dist /tmp
-          cd /tmp/dist
-
-          git init
-          git add .
-          git commit -am init
-          git push --force https://${GITHUB_ACTOR}:${GITHUB_TOKEN}@github.com/gurunars/gurunars.github.io.git master
+        run: scripts/deploy.sh
