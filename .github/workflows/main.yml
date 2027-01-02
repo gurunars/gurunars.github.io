@@ -36,4 +36,4 @@ jobs:
       - name: Deploy
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: scripts/deploy.sh
+        run: node scripts/deploy.ts

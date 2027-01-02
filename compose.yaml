@@ -15,7 +15,7 @@ services:
   app:
     image: docker.io/library/node:24-alpine
     working_dir: /app
-    entrypoint: /app/entrypoint.sh
+    entrypoint: yarn
     volumes:
       - .:/app
       - node_modules:/app/node_modules
@@ -41,7 +41,7 @@ services:
   devsite:
     image: docker.io/library/node:24-alpine
     working_dir: /app
-    entrypoint: /app/entrypoint.sh
+    entrypoint: yarn
     command: start
     network_mode: service:proxy
     depends_on:
@@ -54,7 +54,7 @@ services:
   admin:
     image: docker.io/library/node:24-alpine
     working_dir: /app
-    entrypoint: /app/entrypoint.sh
+    entrypoint: yarn
     command: admin
     network_mode: service:proxy
     depends_on:
@@ -67,8 +67,8 @@ services:
   storybook:
     image: docker.io/library/node:24-alpine
     working_dir: /app
-    entrypoint: /app/entrypoint.sh
-    command: storybook
+    entrypoint: yarn
+    command: docs
     network_mode: service:proxy
     depends_on:
       - proxy
