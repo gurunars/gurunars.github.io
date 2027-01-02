@@ -8,8 +8,8 @@ Just push to the develop branch and GitHub Actions will do the rest.
 
 The toolchain runs inside containers via podman compose — nothing is installed
 on the host, and the project directory is bind-mounted into the containers so
-all edits are live. Every make target is a single delegated call into the
-container's `entrypoint.sh`:
+all edits are live. Every make target runs yarn in the container, with the
+dependencies installed first:
 
     make install    # install dependencies (regenerates yarn.lock)
     make start      # dev site + storybook + admin behind traefik:

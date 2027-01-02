@@ -6,7 +6,7 @@ RUN = $(COMPOSE) run --rm --no-deps app
 install:
 	$(RUN) install
 
-start:
+start: install
 	@echo ""
 	@echo "  Portfolio: http://portfolio.localhost:8088"
 	@echo "  Storybook: http://storybook.localhost:8088"
@@ -14,23 +14,24 @@ start:
 	@echo ""
 	$(COMPOSE) up proxy devsite storybook admin
 
-build:
+build: install
 	$(RUN) build
 
-build-docs:
+build-docs: install
 	$(RUN) build-docs
 
-test:
+test: install
+	$(RUN) typecheck
 	$(RUN) test
 
-lint:
+lint: install
 	$(RUN) lint
 
-fmt:
+fmt: install
 	$(RUN) fmt
 
 sh:
-	$(RUN) sh
+	$(COMPOSE) run --rm --no-deps --entrypoint sh app
 
 stop:
 	$(COMPOSE) down
